@@ -99,9 +99,9 @@
     },
     {
       "fixture": "fixtures/list_waf_rules.json",
-      "url": "https://techdocs.akamai.com/application-security/reference/get-rules",
-      "document_sha256": "00b464abf22036f33fcdd7ff911d8bbe06bf8564abef43343642c6328bdb5f10",
-      "document_url": "https://techdocs.akamai.com/application-security/reference/get-rules",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-policy-rules",
+      "document_sha256": "2e22531647856d667575cb64017fe904372d69d99c608100c0f3068108ee199f",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-policy-rules",
       "request": {
         "method": "GET",
         "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/7/security-policies/AAAA_81230/rules",
@@ -540,10 +540,16 @@
         },
         "status": 200,
         "body": {
-          "status": 200,
           "uniqueId": "12345_BLOCKLIST",
+          "name": "SOC IP Blocklist",
+          "type": "IP",
           "syncPoint": 6,
-          "elementCount": 3
+          "elementCount": 3,
+          "list": [
+            "198.51.100.10",
+            "203.0.113.0/24",
+            "192.0.2.99"
+          ]
         }
       }
     },

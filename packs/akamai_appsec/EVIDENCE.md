@@ -40,7 +40,7 @@ Inputs: `config_id` (string), `version` (string). Outputs: `policies` (`array`).
 
 `GET {{config.host}}/appsec/v1/configs/{{input.config_id}}/versions/{{input.version}}/security-policies/{{input.policy_id}}/rules`
 
-List configured WAF rule actions within a security policy. API documentation: https://techdocs.akamai.com/application-security/reference/get-rules
+List configured WAF rule actions within a security policy. API documentation: https://techdocs.akamai.com/application-security/reference/get-policy-rules
 
 Inputs: `config_id` (string), `version` (string), `policy_id` (string). Outputs: `rule_actions` (`array`).
 

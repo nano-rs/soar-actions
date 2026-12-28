@@ -207,7 +207,7 @@
     },
     "list_waf_rules": {
       "display_name": "List WAF rules",
-      "description": "List configured WAF rule actions within a security policy. API documentation: https://techdocs.akamai.com/application-security/reference/get-rules",
+      "description": "List configured WAF rule actions within a security policy. API documentation: https://techdocs.akamai.com/application-security/reference/get-policy-rules",
       "effect": "read",
       "side_effect": "read_only",
       "agent_callable": true,

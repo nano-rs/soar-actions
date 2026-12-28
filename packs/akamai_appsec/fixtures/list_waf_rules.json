@@ -49,6 +49,6 @@
       }
     ]
   },
-  "source": "https://techdocs.akamai.com/application-security/reference/get-rules",
+  "source": "https://techdocs.akamai.com/application-security/reference/get-policy-rules",
   "request_evidence": "independent_http_mock"
 }
