@@ -1,0 +1,54 @@
+{
+  "action": "create_custom_rule",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "rule_json": "{\"name\":\"Block Exploit Probe\",\"operation\":\"OR\",\"structured\":true,\"conditions\":[{\"type\":\"pathMatch\",\"positiveMatch\":true,\"value\":[\"/cgi-bin/exploit*\"]}]}"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/custom-rules",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "name": "Block Exploit Probe",
+          "operation": "OR",
+          "structured": true,
+          "conditions": [
+            {
+              "type": "pathMatch",
+              "positiveMatch": true,
+              "value": [
+                "/cgi-bin/exploit*"
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/custom-rules",
+        "status": 201,
+        "body": {
+          "id": 60029317,
+          "name": "Block Exploit Probe",
+          "operation": "OR",
+          "structured": true
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "rule_id": 60029317,
+    "name": "Block Exploit Probe"
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/post-config-custom-rules",
+  "request_evidence": "independent_http_mock"
+}

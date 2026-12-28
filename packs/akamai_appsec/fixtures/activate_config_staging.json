@@ -1,0 +1,59 @@
+{
+  "action": "activate_config_staging",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "8",
+    "notification_emails": [
+      "secops@example.com"
+    ],
+    "note": "Stage custom exploit rule for validation"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/activations",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "ACTIVATE",
+          "network": "STAGING",
+          "note": "Stage custom exploit rule for validation",
+          "notificationEmails": [
+            "secops@example.com"
+          ],
+          "activationConfigs": [
+            {
+              "configId": 43253,
+              "configVersion": 8
+            }
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/activations",
+        "status": 200,
+        "body": {
+          "activationId": 987655,
+          "action": "ACTIVATE",
+          "network": "STAGING",
+          "status": "RECEIVED"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "activation_id": 987655,
+    "status": "RECEIVED",
+    "network": "STAGING"
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/post-activations",
+  "request_evidence": "independent_http_mock"
+}

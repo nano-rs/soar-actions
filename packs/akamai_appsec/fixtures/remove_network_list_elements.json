@@ -1,0 +1,46 @@
+{
+  "action": "remove_network_list_elements",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "network_list_id": "12345_BLOCKLIST",
+    "element": "198.51.100.42"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists/12345_BLOCKLIST/elements",
+        "query": {
+          "element": "198.51.100.42"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "DELETE",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists/12345_BLOCKLIST/elements",
+        "query": {
+          "element": "198.51.100.42"
+        },
+        "status": 200,
+        "body": {
+          "status": 200,
+          "uniqueId": "12345_BLOCKLIST",
+          "syncPoint": 6,
+          "elementCount": 3
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "network_list_id": "12345_BLOCKLIST",
+    "sync_point": 6,
+    "element_count": 3
+  },
+  "source": "https://techdocs.akamai.com/network-lists/reference/delete-network-list-elements",
+  "request_evidence": "independent_http_mock"
+}

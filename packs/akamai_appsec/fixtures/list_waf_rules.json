@@ -1,0 +1,54 @@
+{
+  "action": "list_waf_rules",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "7",
+    "policy_id": "AAAA_81230"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/7/security-policies/AAAA_81230/rules",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/7/security-policies/AAAA_81230/rules",
+        "status": 200,
+        "body": {
+          "ruleActions": [
+            {
+              "id": 950001,
+              "action": "alert"
+            },
+            {
+              "id": 950004,
+              "action": "deny"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "rule_actions": [
+      {
+        "id": 950001,
+        "action": "alert"
+      },
+      {
+        "id": 950004,
+        "action": "deny"
+      }
+    ]
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/get-rules",
+  "request_evidence": "independent_http_mock"
+}

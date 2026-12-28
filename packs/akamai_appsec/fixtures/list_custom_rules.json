@@ -1,0 +1,50 @@
+{
+  "action": "list_custom_rules",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/custom-rules",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/custom-rules",
+        "status": 200,
+        "body": {
+          "customRules": [
+            {
+              "id": 60029316,
+              "name": "Block Known Exploit Path",
+              "operation": "OR",
+              "ruleActivated": true,
+              "structured": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "custom_rules": [
+      {
+        "id": 60029316,
+        "name": "Block Known Exploit Path",
+        "operation": "OR",
+        "ruleActivated": true,
+        "structured": true
+      }
+    ]
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/get-configs-custom-rules",
+  "request_evidence": "independent_http_mock"
+}

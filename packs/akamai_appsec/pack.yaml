@@ -1,0 +1,1229 @@
+{
+  "version": 1,
+  "kind": "action_pack",
+  "name": "akamai_appsec",
+  "display_name": "Akamai AppSec & Network Lists",
+  "description": "Akamai Application Security (AppSec v1) WAF and Network Lists (v2) read-only inspection and guarded response actions using EdgeGrid (EG1-HMAC-SHA256) authentication. All mutations require approval, with Staging separated from Production.",
+  "vendor": "Akamai",
+  "categories": [
+    "waf",
+    "network"
+  ],
+  "source": {
+    "kind": "nano_authored"
+  },
+  "config": [
+    {
+      "name": "host",
+      "label": "Akamai EdgeGrid API hostname",
+      "required": true
+    }
+  ],
+  "allow": [
+    {
+      "host": "{{config.host}}",
+      "host_suffixes": [
+        ".luna.akamaiapis.net",
+        ".akamaiapis.net"
+      ],
+      "path_prefixes": [
+        "/appsec/v1",
+        "/network-list/v2"
+      ]
+    }
+  ],
+  "auth": {
+    "type": "akamai_edgegrid",
+    "client_token": "CLIENT_TOKEN",
+    "client_secret": "CLIENT_SECRET",
+    "access_token": "ACCESS_TOKEN",
+    "max_body": 131072
+  },
+  "credentials": [
+    {
+      "name": "CLIENT_TOKEN",
+      "label": "Client token"
+    },
+    {
+      "name": "CLIENT_SECRET",
+      "label": "Client secret"
+    },
+    {
+      "name": "ACCESS_TOKEN",
+      "label": "Access token"
+    }
+  ],
+  "defaults": {
+    "per_minute": 120,
+    "per_day": 25000,
+    "timeout_secs": 30
+  },
+  "test": "list_configs",
+  "actions": {
+    "list_configs": {
+      "display_name": "List security configurations",
+      "description": "List all Akamai AppSec security configurations on the account. API documentation: https://techdocs.akamai.com/application-security/reference/get-configs",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/appsec/v1/configs",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "configurations",
+            "json_type": "array"
+          }
+        }
+      ],
+      "outputs": {
+        "configurations": "steps.request.configurations"
+      },
+      "output_types": {
+        "configurations": "array"
+      },
+      "fixtures": [
+        "fixtures/list_configs.json"
+      ]
+    },
+    "get_config_version": {
+      "display_name": "Get security configuration version",
+      "description": "Retrieve metadata and staging/production activation state for a specific AppSec security configuration version. API documentation: https://techdocs.akamai.com/application-security/reference/get-version-number",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/versions/{{input.version}}",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "configId",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "config_id": "steps.request.configId",
+        "config_name": "steps.request.configName",
+        "version": "steps.request.version",
+        "staging": "steps.request.staging",
+        "production": "steps.request.production"
+      },
+      "output_types": {
+        "config_id": "integer",
+        "config_name": "string",
+        "version": "integer",
+        "staging": "object",
+        "production": "object"
+      },
+      "fixtures": [
+        "fixtures/get_config_version.json"
+      ]
+    },
+    "list_security_policies": {
+      "display_name": "List security policies",
+      "description": "List all security policies in an AppSec configuration version. API documentation: https://techdocs.akamai.com/application-security/reference/get-policies",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/versions/{{input.version}}/security-policies",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "policies",
+            "json_type": "array"
+          }
+        }
+      ],
+      "outputs": {
+        "policies": "steps.request.policies"
+      },
+      "output_types": {
+        "policies": "array"
+      },
+      "fixtures": [
+        "fixtures/list_security_policies.json"
+      ]
+    },
+    "list_waf_rules": {
+      "display_name": "List WAF rules",
+      "description": "List configured WAF rule actions within a security policy. API documentation: https://techdocs.akamai.com/application-security/reference/get-rules",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/versions/{{input.version}}/security-policies/{{input.policy_id}}/rules",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "ruleActions",
+            "json_type": "array"
+          }
+        }
+      ],
+      "outputs": {
+        "rule_actions": "steps.request.ruleActions"
+      },
+      "output_types": {
+        "rule_actions": "array"
+      },
+      "fixtures": [
+        "fixtures/list_waf_rules.json"
+      ]
+    },
+    "list_custom_rules": {
+      "display_name": "List custom rules",
+      "description": "List all custom rules defined on an AppSec security configuration. API documentation: https://techdocs.akamai.com/application-security/reference/get-configs-custom-rules",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/custom-rules",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "customRules",
+            "json_type": "array"
+          }
+        }
+      ],
+      "outputs": {
+        "custom_rules": "steps.request.customRules"
+      },
+      "output_types": {
+        "custom_rules": "array"
+      },
+      "fixtures": [
+        "fixtures/list_custom_rules.json"
+      ]
+    },
+    "get_custom_rule": {
+      "display_name": "Get custom rule",
+      "description": "Retrieve a single custom rule definition by ID. API documentation: https://techdocs.akamai.com/application-security/reference/get-config-custom-rule",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "rule_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/custom-rules/{{input.rule_id}}",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "id",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "rule_id": "steps.request.id",
+        "name": "steps.request.name",
+        "operation": "steps.request.operation",
+        "rule": "steps.request"
+      },
+      "output_types": {
+        "rule_id": "integer",
+        "name": "string",
+        "operation": "string",
+        "rule": "object"
+      },
+      "fixtures": [
+        "fixtures/get_custom_rule.json"
+      ]
+    },
+    "list_network_lists": {
+      "display_name": "List network lists",
+      "description": "List Akamai Network Lists (metadata only, without full element payloads). API documentation: https://techdocs.akamai.com/network-lists/reference/get-network-lists",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "list_type",
+          "type": "string",
+          "required": false,
+          "pattern": "^(IP|GEO)$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/network-list/v2/network-lists",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "query": {
+              "includeElements": "false",
+              "listType": "{{input.list_type}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "networkLists",
+            "json_type": "array"
+          }
+        }
+      ],
+      "outputs": {
+        "network_lists": "steps.request.networkLists"
+      },
+      "output_types": {
+        "network_lists": "array"
+      },
+      "fixtures": [
+        "fixtures/list_network_lists.json"
+      ]
+    },
+    "get_network_list": {
+      "display_name": "Get network list",
+      "description": "Retrieve a single Akamai Network List including its elements and syncPoint. API documentation: https://techdocs.akamai.com/network-lists/reference/get-network-list",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "network_list_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/network-list/v2/network-lists/{{input.network_list_id}}",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "query": {
+              "includeElements": "true"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "uniqueId",
+            "non_empty": true,
+            "input_equals": {
+              "uniqueId": "network_list_id"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "network_list_id": "steps.request.uniqueId",
+        "name": "steps.request.name",
+        "list_type": "steps.request.type",
+        "sync_point": "steps.request.syncPoint",
+        "element_count": "steps.request.elementCount",
+        "elements": "steps.request.list"
+      },
+      "output_types": {
+        "network_list_id": "string",
+        "name": "string",
+        "list_type": "string",
+        "sync_point": "integer",
+        "element_count": "integer",
+        "elements": "array"
+      },
+      "fixtures": [
+        "fixtures/get_network_list.json"
+      ]
+    },
+    "get_activation_status": {
+      "display_name": "Get AppSec activation status",
+      "description": "Check the status of an Akamai AppSec configuration activation request. API documentation: https://techdocs.akamai.com/application-security/reference/get-activation",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "activation_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/appsec/v1/activations/{{input.activation_id}}",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "activationId",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "activation_id": "steps.request.activationId",
+        "status": "steps.request.status",
+        "network": "steps.request.network",
+        "action": "steps.request.action"
+      },
+      "output_types": {
+        "activation_id": "integer",
+        "status": "string",
+        "network": "string",
+        "action": "string"
+      },
+      "fixtures": [
+        "fixtures/get_activation_status.json"
+      ]
+    },
+    "get_network_list_activation_status": {
+      "display_name": "Get network list activation status",
+      "description": "Check the activation status of an Akamai Network List on STAGING or PRODUCTION. API documentation: https://techdocs.akamai.com/network-lists/reference/get-network-list-status",
+      "effect": "read",
+      "side_effect": "read_only",
+      "agent_callable": true,
+      "idempotent": true,
+      "inputs": [
+        {
+          "name": "network_list_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "required": true,
+          "pattern": "^(STAGING|PRODUCTION)$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "GET",
+            "url": "{{config.host}}/network-list/v2/network-lists/{{input.network_list_id}}/environments/{{input.environment}}/status",
+            "headers": {
+              "Accept": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "activationStatus",
+            "non_empty": true,
+            "input_equals": {
+              "uniqueId": "network_list_id"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "network_list_id": "steps.request.uniqueId",
+        "activation_status": "steps.request.activationStatus",
+        "sync_point": "steps.request.syncPoint",
+        "details": "steps.request"
+      },
+      "output_types": {
+        "network_list_id": "string",
+        "activation_status": "string",
+        "sync_point": "integer",
+        "details": "object"
+      },
+      "fixtures": [
+        "fixtures/get_network_list_activation_status.json"
+      ]
+    },
+    "clone_config_version": {
+      "display_name": "Clone security configuration version",
+      "description": "Create a new editable AppSec security configuration version by cloning an existing version. Does not activate changes on any network. API documentation: https://techdocs.akamai.com/application-security/reference/post-config-versions",
+      "effect": "write",
+      "side_effect": "write",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        },
+        {
+          "name": "rule_update",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "POST",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/versions",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json_text": "{\"createFromVersion\":{{input.version}},\"ruleUpdate\":{{coalesce input.rule_update false}}}"
+          },
+          "expect": {
+            "status": [
+              201
+            ],
+            "path": "version",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "config_id": "steps.request.configId",
+        "version": "steps.request.version",
+        "based_on": "steps.request.basedOn"
+      },
+      "output_types": {
+        "config_id": "integer",
+        "version": "integer",
+        "based_on": "integer"
+      },
+      "fixtures": [
+        "fixtures/clone_config_version.json"
+      ]
+    },
+    "create_custom_rule": {
+      "display_name": "Create custom rule",
+      "description": "Create a new custom rule on an AppSec security configuration. Rule must be bound to a security policy and activated separately to take effect. API documentation: https://techdocs.akamai.com/application-security/reference/post-config-custom-rules",
+      "effect": "write",
+      "side_effect": "write",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "rule_json",
+          "type": "text",
+          "required": true,
+          "max_bytes": 16384
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "POST",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/custom-rules",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json_text": "{{input.rule_json}}"
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "path": "id",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "rule_id": "steps.request.id",
+        "name": "steps.request.name"
+      },
+      "output_types": {
+        "rule_id": "integer",
+        "name": "string"
+      },
+      "fixtures": [
+        "fixtures/create_custom_rule.json"
+      ]
+    },
+    "update_custom_rule": {
+      "display_name": "Update custom rule",
+      "description": "Replace an existing custom rule definition on an AppSec security configuration. Activation is required separately for edge enforcement. API documentation: https://techdocs.akamai.com/application-security/reference/put-config-custom-rule",
+      "effect": "write",
+      "side_effect": "write",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "rule_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "rule_json",
+          "type": "text",
+          "required": true,
+          "max_bytes": 16384
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "PUT",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/custom-rules/{{input.rule_id}}",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json_text": "{{input.rule_json}}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "id",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "rule_id": "steps.request.id",
+        "name": "steps.request.name"
+      },
+      "output_types": {
+        "rule_id": "integer",
+        "name": "string"
+      },
+      "fixtures": [
+        "fixtures/update_custom_rule.json"
+      ]
+    },
+    "set_custom_rule_action": {
+      "display_name": "Set custom rule action",
+      "description": "Set the action (alert, deny, or none) for a custom rule in a security policy on an editable configuration version. API documentation: https://techdocs.akamai.com/application-security/reference/put-custom-rule",
+      "effect": "write",
+      "side_effect": "write",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        {
+          "name": "rule_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "pattern": "^(alert|deny|none)$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "PUT",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/versions/{{input.version}}/security-policies/{{input.policy_id}}/custom-rules/{{input.rule_id}}",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json": {
+              "action": "{{input.action}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "action",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "action": "steps.request.action"
+      },
+      "output_types": {
+        "action": "string"
+      },
+      "fixtures": [
+        "fixtures/set_custom_rule_action.json"
+      ]
+    },
+    "set_waf_rule_action": {
+      "display_name": "Set WAF rule action",
+      "description": "Set the action (alert, deny, or none) for a Kona Rule Set WAF rule in a security policy on an editable configuration version. API documentation: https://techdocs.akamai.com/application-security/reference/put-rule",
+      "effect": "write",
+      "side_effect": "write",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        {
+          "name": "rule_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "pattern": "^(alert|deny|none)$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "PUT",
+            "url": "{{config.host}}/appsec/v1/configs/{{input.config_id}}/versions/{{input.version}}/security-policies/{{input.policy_id}}/rules/{{input.rule_id}}",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json": {
+              "action": "{{input.action}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "action",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "action": "steps.request.action"
+      },
+      "output_types": {
+        "action": "string"
+      },
+      "fixtures": [
+        "fixtures/set_waf_rule_action.json"
+      ]
+    },
+    "append_network_list_elements": {
+      "display_name": "Append network list elements",
+      "description": "Append IP addresses, CIDRs, or ISO country codes to an Akamai Network List. Activate the network list separately to enforce on edge servers. API documentation: https://techdocs.akamai.com/network-lists/reference/post-network-list-append",
+      "effect": "write",
+      "side_effect": "write",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "network_list_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        {
+          "name": "elements",
+          "type": "string_list",
+          "required": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "POST",
+            "url": "{{config.host}}/network-list/v2/network-lists/{{input.network_list_id}}/append",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json": {
+              "list": "{{input.elements}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              202
+            ],
+            "path": "uniqueId",
+            "non_empty": true,
+            "input_equals": {
+              "uniqueId": "network_list_id"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "network_list_id": "steps.request.uniqueId",
+        "sync_point": "steps.request.syncPoint",
+        "element_count": "steps.request.elementCount"
+      },
+      "output_types": {
+        "network_list_id": "string",
+        "sync_point": "integer",
+        "element_count": "integer"
+      },
+      "rollback": "remove_network_list_elements",
+      "fixtures": [
+        "fixtures/append_network_list_elements.json"
+      ]
+    },
+    "remove_network_list_elements": {
+      "display_name": "Remove network list element",
+      "description": "Remove one explicit IP, CIDR, or GEO element from an Akamai Network List. Activate the network list separately to propagate removal to edge servers. API documentation: https://techdocs.akamai.com/network-lists/reference/delete-network-list-elements",
+      "effect": "destructive",
+      "side_effect": "destructive",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "network_list_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        {
+          "name": "element",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9.:/_-]{1,64}$"
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "DELETE",
+            "url": "{{config.host}}/network-list/v2/network-lists/{{input.network_list_id}}/elements",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "query": {
+              "element": "{{input.element}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "uniqueId",
+            "non_empty": true,
+            "input_equals": {
+              "uniqueId": "network_list_id"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "network_list_id": "steps.request.uniqueId",
+        "sync_point": "steps.request.syncPoint",
+        "element_count": "steps.request.elementCount"
+      },
+      "output_types": {
+        "network_list_id": "string",
+        "sync_point": "integer",
+        "element_count": "integer"
+      },
+      "rollback": "append_network_list_elements",
+      "fixtures": [
+        "fixtures/remove_network_list_elements.json"
+      ]
+    },
+    "activate_config_staging": {
+      "display_name": "Activate security configuration (Staging)",
+      "description": "Submit an activation of an AppSec security configuration version on the Akamai STAGING network. Poll get_activation_status to confirm deployment. API documentation: https://techdocs.akamai.com/application-security/reference/post-activations",
+      "effect": "write",
+      "side_effect": "write",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        },
+        {
+          "name": "notification_emails",
+          "type": "string_list",
+          "required": true
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "POST",
+            "url": "{{config.host}}/appsec/v1/activations",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json_text": "{\"action\":\"ACTIVATE\",\"network\":\"STAGING\",\"note\":{{json_quote input.note}},\"notificationEmails\":{{json_quote input.notification_emails}},\"activationConfigs\":[{\"configId\":{{input.config_id}},\"configVersion\":{{input.version}}}]}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "activationId",
+            "non_empty": true,
+            "fields": {
+              "network": "STAGING",
+              "action": "ACTIVATE"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "activation_id": "steps.request.activationId",
+        "status": "steps.request.status",
+        "network": "steps.request.network"
+      },
+      "output_types": {
+        "activation_id": "integer",
+        "status": "string",
+        "network": "string"
+      },
+      "fixtures": [
+        "fixtures/activate_config_staging.json"
+      ]
+    },
+    "activate_config_production": {
+      "display_name": "Activate security configuration (Production)",
+      "description": "Submit an activation of an AppSec security configuration version on the Akamai PRODUCTION network. Destructive change requiring explicit approval; validate in Staging first and poll get_activation_status after dispatch. API documentation: https://techdocs.akamai.com/application-security/reference/post-activations",
+      "effect": "destructive",
+      "side_effect": "destructive",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "config_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,17}$"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "pattern": "^[1-9][0-9]{0,8}$"
+        },
+        {
+          "name": "notification_emails",
+          "type": "string_list",
+          "required": true
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "POST",
+            "url": "{{config.host}}/appsec/v1/activations",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json_text": "{\"action\":\"ACTIVATE\",\"network\":\"PRODUCTION\",\"note\":{{json_quote input.note}},\"notificationEmails\":{{json_quote input.notification_emails}},\"activationConfigs\":[{\"configId\":{{input.config_id}},\"configVersion\":{{input.version}}}]}"
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "activationId",
+            "non_empty": true,
+            "fields": {
+              "network": "PRODUCTION",
+              "action": "ACTIVATE"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "activation_id": "steps.request.activationId",
+        "status": "steps.request.status",
+        "network": "steps.request.network"
+      },
+      "output_types": {
+        "activation_id": "integer",
+        "status": "string",
+        "network": "string"
+      },
+      "rollback_unavailable": true,
+      "rollback_unavailable_reason": "Production WAF activations deploy a versioned security configuration globally and cannot be atomically reverted; restore by approving a separate activate_config_production request targeting the previously active version.",
+      "fixtures": [
+        "fixtures/activate_config_production.json"
+      ]
+    },
+    "activate_network_list": {
+      "display_name": "Activate network list",
+      "description": "Activate the latest syncPoint of an Akamai Network List on STAGING or PRODUCTION edge servers. Poll get_network_list_activation_status to verify completion. API documentation: https://techdocs.akamai.com/network-lists/reference/post-network-list-activate",
+      "effect": "destructive",
+      "side_effect": "destructive",
+      "agent_callable": false,
+      "idempotent": false,
+      "inputs": [
+        {
+          "name": "network_list_id",
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "required": true,
+          "pattern": "^(STAGING|PRODUCTION)$"
+        },
+        {
+          "name": "comments",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "notification_recipients",
+          "type": "string_list",
+          "required": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "request": {
+            "method": "POST",
+            "url": "{{config.host}}/network-list/v2/network-lists/{{input.network_list_id}}/environments/{{input.environment}}/activate",
+            "headers": {
+              "Accept": "application/json"
+            },
+            "json": {
+              "comments": "{{input.comments}}",
+              "notificationRecipients": "{{input.notification_recipients}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200
+            ],
+            "path": "activationId",
+            "non_empty": true
+          }
+        }
+      ],
+      "outputs": {
+        "activation_id": "steps.request.activationId",
+        "activation_status": "steps.request.activationStatus",
+        "sync_point": "steps.request.syncPoint"
+      },
+      "output_types": {
+        "activation_id": "integer",
+        "activation_status": "string",
+        "sync_point": "integer"
+      },
+      "rollback_unavailable": true,
+      "rollback_unavailable_reason": "Network list activations push the latest syncPoint to Akamai edge servers and cannot be atomically undone; restore by modifying the list elements and approving a new activate_network_list request.",
+      "fixtures": [
+        "fixtures/activate_network_list.json"
+      ]
+    }
+  }
+}
