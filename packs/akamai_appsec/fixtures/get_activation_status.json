@@ -1,0 +1,40 @@
+{
+  "action": "get_activation_status",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "activation_id": "987654"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/activations/987654",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/activations/987654",
+        "status": 200,
+        "body": {
+          "activationId": 987654,
+          "action": "ACTIVATE",
+          "network": "STAGING",
+          "status": "ACTIVATED"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "activation_id": 987654,
+    "status": "ACTIVATED",
+    "network": "STAGING",
+    "action": "ACTIVATE"
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/get-activation",
+  "request_evidence": "independent_http_mock"
+}

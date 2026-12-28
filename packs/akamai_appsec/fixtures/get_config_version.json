@@ -1,0 +1,58 @@
+{
+  "action": "get_config_version",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "7"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/7",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/7",
+        "status": 200,
+        "body": {
+          "configId": 43253,
+          "configName": "Example Corp AppSec",
+          "version": 7,
+          "basedOn": 6,
+          "createDate": "2026-01-15T12:00:00Z",
+          "createdBy": "secops@example.com",
+          "staging": {
+            "action": "ACTIVATE",
+            "status": "Active",
+            "time": "2026-01-15T12:15:00Z"
+          },
+          "production": {
+            "status": "Inactive"
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "config_id": 43253,
+    "config_name": "Example Corp AppSec",
+    "version": 7,
+    "staging": {
+      "action": "ACTIVATE",
+      "status": "Active",
+      "time": "2026-01-15T12:15:00Z"
+    },
+    "production": {
+      "status": "Inactive"
+    }
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/get-version-number",
+  "request_evidence": "independent_http_mock"
+}

@@ -1,0 +1,45 @@
+{
+  "action": "list_security_policies",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "7"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/7/security-policies",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/7/security-policies",
+        "status": 200,
+        "body": {
+          "policies": [
+            {
+              "policyId": "AAAA_81230",
+              "policyName": "Default WAF Policy"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "policies": [
+      {
+        "policyId": "AAAA_81230",
+        "policyName": "Default WAF Policy"
+      }
+    ]
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/get-policies",
+  "request_evidence": "independent_http_mock"
+}

@@ -1,0 +1,42 @@
+{
+  "action": "set_waf_rule_action",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "8",
+    "policy_id": "AAAA_81230",
+    "rule_id": "950001",
+    "action": "deny"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "PUT",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/rules/950001",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "deny"
+        }
+      },
+      "response": {
+        "method": "PUT",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/rules/950001",
+        "status": 200,
+        "body": {
+          "action": "deny"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "action": "deny"
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/put-rule",
+  "request_evidence": "independent_http_mock"
+}

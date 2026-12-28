@@ -1,0 +1,42 @@
+{
+  "action": "set_custom_rule_action",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "8",
+    "policy_id": "AAAA_81230",
+    "rule_id": "60029317",
+    "action": "deny"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "PUT",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/custom-rules/60029317",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "deny"
+        }
+      },
+      "response": {
+        "method": "PUT",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/custom-rules/60029317",
+        "status": 200,
+        "body": {
+          "action": "deny"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "action": "deny"
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/put-custom-rule",
+  "request_evidence": "independent_http_mock"
+}

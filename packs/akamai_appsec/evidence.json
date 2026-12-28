@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "fixture": "fixtures/list_configs.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-configs",
+      "document_sha256": "3b1f4454d01642ad4121a5261d09010a7e0848fdaa06aba2b1fd6ec93c619a19",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-configs",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs",
+        "status": 200,
+        "body": {
+          "configurations": [
+            {
+              "id": 43253,
+              "name": "Example Corp AppSec",
+              "description": "Primary web application security configuration",
+              "latestVersion": 7,
+              "stagingVersion": 7,
+              "productionVersion": 6,
+              "productionHostnames": [
+                "www.example.com"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/get_config_version.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-version-number",
+      "document_sha256": "33c59036ffec4b8ec7ee927b1698ec12415be87529eb570b1108051cd4cb1637",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-version-number",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/7",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/7",
+        "status": 200,
+        "body": {
+          "configId": 43253,
+          "configName": "Example Corp AppSec",
+          "version": 7,
+          "basedOn": 6,
+          "createDate": "2026-01-15T12:00:00Z",
+          "createdBy": "secops@example.com",
+          "staging": {
+            "action": "ACTIVATE",
+            "status": "Active",
+            "time": "2026-01-15T12:15:00Z"
+          },
+          "production": {
+            "status": "Inactive"
+          }
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/list_security_policies.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-policies",
+      "document_sha256": "f6afb570dac5871fdb71cad5d6cc1643cee40e041aa3b7c510105757d6749af7",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-policies",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/7/security-policies",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/7/security-policies",
+        "status": 200,
+        "body": {
+          "policies": [
+            {
+              "policyId": "AAAA_81230",
+              "policyName": "Default WAF Policy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/list_waf_rules.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-policy-rules",
+      "document_sha256": "2e22531647856d667575cb64017fe904372d69d99c608100c0f3068108ee199f",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-policy-rules",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/7/security-policies/AAAA_81230/rules",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/7/security-policies/AAAA_81230/rules",
+        "status": 200,
+        "body": {
+          "ruleActions": [
+            {
+              "id": 950001,
+              "action": "alert"
+            },
+            {
+              "id": 950004,
+              "action": "deny"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/list_custom_rules.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-configs-custom-rules",
+      "document_sha256": "3aa6911b9105b9b0a061318e07870c94dfa79382dec7cdfdb72e7e9e164b7484",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-configs-custom-rules",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/custom-rules",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/custom-rules",
+        "status": 200,
+        "body": {
+          "customRules": [
+            {
+              "id": 60029316,
+              "name": "Block Known Exploit Path",
+              "operation": "OR",
+              "ruleActivated": true,
+              "structured": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/get_custom_rule.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-config-custom-rule",
+      "document_sha256": "6f28e338626f417a18ba9026a57f14de44b04e3033e8c36d7c4e8eafed6529e9",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-config-custom-rule",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/custom-rules/60029316",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/custom-rules/60029316",
+        "status": 200,
+        "body": {
+          "id": 60029316,
+          "name": "Block Known Exploit Path",
+          "operation": "OR",
+          "structured": true,
+          "conditions": [
+            {
+              "type": "pathMatch",
+              "positiveMatch": true,
+              "value": [
+                "/admin/debug*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/list_network_lists.json",
+      "url": "https://techdocs.akamai.com/network-lists/reference/get-network-lists",
+      "document_sha256": "18617c675fc8caf7cb999b1cf232c38766931bf658d3456f5bfa2efbe2299e43",
+      "document_url": "https://techdocs.akamai.com/network-lists/reference/get-network-lists",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists",
+        "query": {
+          "includeElements": "false",
+          "listType": "IP"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists",
+        "query": {
+          "includeElements": "false",
+          "listType": "IP"
+        },
+        "status": 200,
+        "body": {
+          "networkLists": [
+            {
+              "uniqueId": "12345_BLOCKLIST",
+              "name": "SOC IP Blocklist",
+              "type": "IP",
+              "syncPoint": 4,
+              "elementCount": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/get_network_list.json",
+      "url": "https://techdocs.akamai.com/network-lists/reference/get-network-list",
+      "document_sha256": "e5ba68967af3930f4fd5a6fcc8fe31c4242a03a770386fe41f6c5b345be4703c",
+      "document_url": "https://techdocs.akamai.com/network-lists/reference/get-network-list",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists/12345_BLOCKLIST",
+        "query": {
+          "includeElements": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists/12345_BLOCKLIST",
+        "query": {
+          "includeElements": "true"
+        },
+        "status": 200,
+        "body": {
+          "uniqueId": "12345_BLOCKLIST",
+          "name": "SOC IP Blocklist",
+          "type": "IP",
+          "syncPoint": 4,
+          "elementCount": 2,
+          "list": [
+            "198.51.100.10",
+            "203.0.113.0/24"
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/get_activation_status.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/get-activation",
+      "document_sha256": "2945943a0a07b2be50fed52b2506b80f84fbc6b8cff3bc763f82c36ad30bc6bc",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/get-activation",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/activations/987654",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/activations/987654",
+        "status": 200,
+        "body": {
+          "activationId": 987654,
+          "action": "ACTIVATE",
+          "network": "STAGING",
+          "status": "ACTIVATED"
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/get_network_list_activation_status.json",
+      "url": "https://techdocs.akamai.com/network-lists/reference/get-network-list-status",
+      "document_sha256": "8c317c313557c0f10da968b569da81520043503cf988a3a48f86f52e0a385f7d",
+      "document_url": "https://techdocs.akamai.com/network-lists/reference/get-network-list-status",
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists/12345_BLOCKLIST/environments/STAGING/status",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists/12345_BLOCKLIST/environments/STAGING/status",
+        "status": 200,
+        "body": {
+          "activationId": 54321,
+          "activationStatus": "ACTIVE",
+          "syncPoint": 4,
+          "uniqueId": "12345_BLOCKLIST"
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/clone_config_version.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/post-config-versions",
+      "document_sha256": "8df43b6ee849cb2a8b0b7d8658b8162627e284b6f511cc65fafc5aa181f9db49",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/post-config-versions",
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "createFromVersion": 7,
+          "ruleUpdate": false
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions",
+        "status": 201,
+        "body": {
+          "configId": 43253,
+          "configName": "Example Corp AppSec",
+          "version": 8,
+          "basedOn": 7,
+          "staging": {
+            "status": "Inactive"
+          },
+          "production": {
+            "status": "Inactive"
+          }
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/create_custom_rule.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/post-config-custom-rules",
+      "document_sha256": "d08855edf691c4e10e2e4d51db5790b989172a5fecdd30a904685adc8d449a8b",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/post-config-custom-rules",
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/custom-rules",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "name": "Block Exploit Probe",
+          "operation": "OR",
+          "structured": true,
+          "conditions": [
+            {
+              "type": "pathMatch",
+              "positiveMatch": true,
+              "value": [
+                "/cgi-bin/exploit*"
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/custom-rules",
+        "status": 201,
+        "body": {
+          "id": 60029317,
+          "name": "Block Exploit Probe",
+          "operation": "OR",
+          "structured": true
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/update_custom_rule.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/put-config-custom-rule",
+      "document_sha256": "ec79390a4c8b644b1bf0cb556f45ac27b7bf18b1eae65e1e48a6671976f0e3ba",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/put-config-custom-rule",
+      "request": {
+        "method": "PUT",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/custom-rules/60029317",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "name": "Block Exploit Probe v2",
+          "operation": "OR",
+          "structured": true,
+          "conditions": [
+            {
+              "type": "pathMatch",
+              "positiveMatch": true,
+              "value": [
+                "/cgi-bin/exploit*",
+                "/debug/pprof*"
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "method": "PUT",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/custom-rules/60029317",
+        "status": 200,
+        "body": {
+          "id": 60029317,
+          "name": "Block Exploit Probe v2",
+          "operation": "OR",
+          "structured": true
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/set_custom_rule_action.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/put-custom-rule",
+      "document_sha256": "f979c366a8fa51a0107abb4fe8f73e1dea45c8bb7ddb655e029e2d7f4a29b839",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/put-custom-rule",
+      "request": {
+        "method": "PUT",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/custom-rules/60029317",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "deny"
+        }
+      },
+      "response": {
+        "method": "PUT",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/custom-rules/60029317",
+        "status": 200,
+        "body": {
+          "action": "deny"
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/set_waf_rule_action.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/put-rule",
+      "document_sha256": "3fbc34812527f7dc6c43e8e93e063940d722516a5617cc42ec28f49e930ccf1c",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/put-rule",
+      "request": {
+        "method": "PUT",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/rules/950001",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "deny"
+        }
+      },
+      "response": {
+        "method": "PUT",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions/8/security-policies/AAAA_81230/rules/950001",
+        "status": 200,
+        "body": {
+          "action": "deny"
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/append_network_list_elements.json",
+      "url": "https://techdocs.akamai.com/network-lists/reference/post-network-list-append",
+      "document_sha256": "ea87a2b33429f8fa717203d7e556ce46a2c2c910b893bbd182464f4ee2dff02a",
+      "document_url": "https://techdocs.akamai.com/network-lists/reference/post-network-list-append",
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists/12345_BLOCKLIST/append",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "list": [
+            "198.51.100.42",
+            "203.0.113.0/24"
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists/12345_BLOCKLIST/append",
+        "status": 202,
+        "body": {
+          "uniqueId": "12345_BLOCKLIST",
+          "syncPoint": 5,
+          "elementCount": 4
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/remove_network_list_elements.json",
+      "url": "https://techdocs.akamai.com/network-lists/reference/delete-network-list-elements",
+      "document_sha256": "f5c5f01a5ce430e48a0210237c1be2c56fafaf7da27699cae64658cdcc0b71c2",
+      "document_url": "https://techdocs.akamai.com/network-lists/reference/delete-network-list-elements",
+      "request": {
+        "method": "DELETE",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists/12345_BLOCKLIST/elements",
+        "query": {
+          "element": "198.51.100.42"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "DELETE",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists/12345_BLOCKLIST/elements",
+        "query": {
+          "element": "198.51.100.42"
+        },
+        "status": 200,
+        "body": {
+          "uniqueId": "12345_BLOCKLIST",
+          "name": "SOC IP Blocklist",
+          "type": "IP",
+          "syncPoint": 6,
+          "elementCount": 3,
+          "list": [
+            "198.51.100.10",
+            "203.0.113.0/24",
+            "192.0.2.99"
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/activate_config_staging.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/post-activations",
+      "document_sha256": "69d87572e9d4c8409de05f8d3ce54aa8e793adc13e78a7d8bb7cd52de38dcde9",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/post-activations",
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/activations",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "ACTIVATE",
+          "network": "STAGING",
+          "note": "Stage custom exploit rule for validation",
+          "notificationEmails": [
+            "secops@example.com"
+          ],
+          "activationConfigs": [
+            {
+              "configId": 43253,
+              "configVersion": 8
+            }
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/activations",
+        "status": 200,
+        "body": {
+          "activationId": 987655,
+          "action": "ACTIVATE",
+          "network": "STAGING",
+          "status": "RECEIVED"
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/activate_config_production.json",
+      "url": "https://techdocs.akamai.com/application-security/reference/post-activations",
+      "document_sha256": "69d87572e9d4c8409de05f8d3ce54aa8e793adc13e78a7d8bb7cd52de38dcde9",
+      "document_url": "https://techdocs.akamai.com/application-security/reference/post-activations",
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/activations",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "ACTIVATE",
+          "network": "PRODUCTION",
+          "note": "Promote validated custom rule to production",
+          "notificationEmails": [
+            "secops@example.com"
+          ],
+          "activationConfigs": [
+            {
+              "configId": 43253,
+              "configVersion": 8
+            }
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/activations",
+        "status": 200,
+        "body": {
+          "activationId": 987656,
+          "action": "ACTIVATE",
+          "network": "PRODUCTION",
+          "status": "RECEIVED"
+        }
+      }
+    },
+    {
+      "fixture": "fixtures/activate_network_list.json",
+      "url": "https://techdocs.akamai.com/network-lists/reference/post-network-list-activate",
+      "document_sha256": "fb1887116530d30f301f32e6d4724fe9e4ab4091ece03fac57206492ec3984fe",
+      "document_url": "https://techdocs.akamai.com/network-lists/reference/post-network-list-activate",
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists/12345_BLOCKLIST/environments/PRODUCTION/activate",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "comments": "Deploy incident IP containment list",
+          "notificationRecipients": [
+            "secops@example.com"
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists/12345_BLOCKLIST/environments/PRODUCTION/activate",
+        "status": 200,
+        "body": {
+          "activationId": 54322,
+          "activationStatus": "PENDING_ACTIVATION",
+          "syncPoint": 5,
+          "uniqueId": "12345_BLOCKLIST"
+        }
+      }
+    }
+  ]
+}

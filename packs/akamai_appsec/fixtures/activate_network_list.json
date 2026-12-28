@@ -1,0 +1,51 @@
+{
+  "action": "activate_network_list",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "network_list_id": "12345_BLOCKLIST",
+    "environment": "PRODUCTION",
+    "comments": "Deploy incident IP containment list",
+    "notification_recipients": [
+      "secops@example.com"
+    ]
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists/12345_BLOCKLIST/environments/PRODUCTION/activate",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "comments": "Deploy incident IP containment list",
+          "notificationRecipients": [
+            "secops@example.com"
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists/12345_BLOCKLIST/environments/PRODUCTION/activate",
+        "status": 200,
+        "body": {
+          "activationId": 54322,
+          "activationStatus": "PENDING_ACTIVATION",
+          "syncPoint": 5,
+          "uniqueId": "12345_BLOCKLIST"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "activation_id": 54322,
+    "activation_status": "PENDING_ACTIVATION",
+    "sync_point": 5
+  },
+  "source": "https://techdocs.akamai.com/network-lists/reference/post-network-list-activate",
+  "request_evidence": "independent_http_mock"
+}

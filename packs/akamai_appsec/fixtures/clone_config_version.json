@@ -1,0 +1,52 @@
+{
+  "action": "clone_config_version",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "7",
+    "rule_update": false
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/configs/43253/versions",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "createFromVersion": 7,
+          "ruleUpdate": false
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/configs/43253/versions",
+        "status": 201,
+        "body": {
+          "configId": 43253,
+          "configName": "Example Corp AppSec",
+          "version": 8,
+          "basedOn": 7,
+          "staging": {
+            "status": "Inactive"
+          },
+          "production": {
+            "status": "Inactive"
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "config_id": 43253,
+    "version": 8,
+    "based_on": 7
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/post-config-versions",
+  "request_evidence": "independent_http_mock"
+}

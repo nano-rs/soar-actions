@@ -1,0 +1,59 @@
+{
+  "action": "activate_config_production",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "config_id": "43253",
+    "version": "8",
+    "notification_emails": [
+      "secops@example.com"
+    ],
+    "note": "Promote validated custom rule to production"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/appsec/v1/activations",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "action": "ACTIVATE",
+          "network": "PRODUCTION",
+          "note": "Promote validated custom rule to production",
+          "notificationEmails": [
+            "secops@example.com"
+          ],
+          "activationConfigs": [
+            {
+              "configId": 43253,
+              "configVersion": 8
+            }
+          ]
+        }
+      },
+      "response": {
+        "method": "POST",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/appsec/v1/activations",
+        "status": 200,
+        "body": {
+          "activationId": 987656,
+          "action": "ACTIVATE",
+          "network": "PRODUCTION",
+          "status": "RECEIVED"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "activation_id": 987656,
+    "status": "RECEIVED",
+    "network": "PRODUCTION"
+  },
+  "source": "https://techdocs.akamai.com/application-security/reference/post-activations",
+  "request_evidence": "independent_http_mock"
+}

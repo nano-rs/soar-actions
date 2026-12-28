@@ -1,0 +1,58 @@
+{
+  "action": "list_network_lists",
+  "config": {
+    "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net"
+  },
+  "inputs": {
+    "list_type": "IP"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://akaa-example-0123456789abcdef.luna.akamaiapis.net/network-list/v2/network-lists",
+        "query": {
+          "includeElements": "false",
+          "listType": "IP"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "method": "GET",
+        "host": "akaa-example-0123456789abcdef.luna.akamaiapis.net",
+        "path": "/network-list/v2/network-lists",
+        "query": {
+          "includeElements": "false",
+          "listType": "IP"
+        },
+        "status": 200,
+        "body": {
+          "networkLists": [
+            {
+              "uniqueId": "12345_BLOCKLIST",
+              "name": "SOC IP Blocklist",
+              "type": "IP",
+              "syncPoint": 4,
+              "elementCount": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "network_lists": [
+      {
+        "uniqueId": "12345_BLOCKLIST",
+        "name": "SOC IP Blocklist",
+        "type": "IP",
+        "syncPoint": 4,
+        "elementCount": 2
+      }
+    ]
+  },
+  "source": "https://techdocs.akamai.com/network-lists/reference/get-network-lists",
+  "request_evidence": "independent_http_mock"
+}
